@@ -23,8 +23,16 @@ def load_base_model_and_tokenizer(model_name='unsloth/Qwen2.5-0.5B-Instruct-bnb-
     ) 
     return model, tokenizer
 
-# Step 2 - count_total_parameters (not yet solved)
-# TODO: implement
+# Step 2 - count_total_parameters
+def count_total_parameters(model):
+    """Return the total number of parameters in `model` as a Python int."""
+    # TODO: sum p.numel() over every parameter tensor in the module
+    # for param in model.parameters():
+    #     print(f"Num params each layer: {param.numel()}")
+
+    total_params = sum(param.numel() for param in model.parameters())
+    # print(f"total params: {total_params}")
+    return total_params
 
 # Step 3 - is_model_4bit_quantized (not yet solved)
 # TODO: implement
